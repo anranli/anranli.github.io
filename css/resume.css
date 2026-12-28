@@ -1,0 +1,137 @@
+@media (max-width: 900px) {
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+h2,
+h3 {
+  font-family: Gabarito, Figtree, sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(32px, 4.4vw, 48px);
+}
+h3 {
+  font-size: 22px;
+}
+.top .in,
+header .in,
+main .in,
+footer .in {
+  max-width: 880px;
+}
+main {
+  font-size: 18px;
+}
+main h2 {
+  font-size: 30px;
+  color: var(--leaf);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--leaf);
+  margin: 44px 0 18px;
+}
+main .in > h2:first-child {
+  margin-top: 12px;
+}
+main h3,
+main h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin: 0;
+}
+main h3 {
+  font-size: 24px;
+  color: var(--leaf);
+  margin-top: 34px;
+}
+main h2 + h3 {
+  margin-top: 0;
+}
+main h3 i {
+  font:
+    400 17px Figtree,
+    sans-serif;
+  color: var(--soft);
+  margin-left: 12px;
+}
+main h4 {
+  font:
+    600 18px/1.35 Figtree,
+    sans-serif;
+  margin-top: 22px;
+}
+main h3 + h4 {
+  margin-top: 10px;
+}
+time {
+  font:
+    400 16px Figtree,
+    sans-serif;
+  color: var(--soft);
+  white-space: nowrap;
+}
+main p {
+  margin: 0 0 6px;
+}
+main ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+main li {
+  margin: 5px 0;
+  padding-left: 4px;
+}
+main li::marker {
+  color: var(--coral);
+}
+main a {
+  color: var(--link);
+  text-decoration: none;
+}
+main a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+header a {
+  color: #fff;
+  text-decoration: none;
+}
+header a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  main {
+    font-size: 17px;
+  }
+  main h3,
+  main h4 {
+    flex-direction: column;
+  }
+  main h3 i {
+    display: block;
+    margin: 2px 0 0;
+  }
+}
+@media print {
+  .top,
+  footer {
+    display: none;
+  }
+  header {
+    background: none;
+    color: var(--ink);
+    padding: 0;
+  }
+  header p,
+  header a {
+    color: var(--ink);
+  }
+  main {
+    padding: 0;
+    animation: none;
+  }
+}

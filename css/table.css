@@ -1,0 +1,157 @@
+/* Tables and filters, shared by All Talks and All Volunteering. */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  padding: 16px 24px 14px 0;
+  border-bottom: 2px solid var(--leaf);
+}
+td {
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+  color: var(--soft);
+}
+tbody tr {
+  transition: background 0.2s;
+}
+tbody tr:hover {
+  background: var(--petal);
+}
+.d,
+.l,
+.y {
+  white-space: nowrap;
+}
+.t {
+  font-weight: 600;
+  color: var(--ink);
+  width: 36%;
+  text-wrap: pretty;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+  white-space: nowrap;
+}
+.e a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.e a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+.k a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+.k a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+@media (max-width: 1060px) and (min-width: 901px) {
+  td,
+  th {
+    padding-right: 16px;
+  }
+  .t {
+    width: 30%;
+  }
+}
+.fil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 16px;
+  margin: 0 0 20px;
+}
+.fil label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.fil select {
+  appearance: none;
+  min-height: 46px;
+  padding: 0 42px 0 16px;
+  border: 1px solid #8fa79b;
+  border-radius: 12px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2310291f' stroke-width='2.2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  color: var(--ink);
+  font:
+    500 17px Figtree,
+    sans-serif;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.fil select:hover {
+  border-color: var(--leaf);
+}
+.fil select.on {
+  background-color: var(--petal);
+  border-color: var(--leaf);
+  box-shadow: inset 0 0 0 1px var(--leaf);
+}
+#f-clear {
+  min-height: 46px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font:
+    600 17px Figtree,
+    sans-serif;
+  cursor: pointer;
+}
+#f-clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fil [hidden] {
+  display: none;
+}
+.fil output {
+  margin-left: auto;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  color: var(--soft);
+}
+tr[hidden] {
+  display: none !important;
+}
+.none {
+  margin: 28px 0 0;
+  color: var(--soft);
+}
+@media (max-width: 640px) {
+  .fil {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fil label:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .fil select {
+    width: 100%;
+  }
+  .fil output {
+    margin: 0;
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 44px;
+  }
+  #f-clear {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    min-height: 44px;
+  }
+}
