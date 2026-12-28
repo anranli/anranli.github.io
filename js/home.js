@@ -227,6 +227,38 @@ if (!document.hidden && !prefersReducedMotion()) {
   );
 }
 
+/* ---------- Load photos early, and fade in the ones that arrive late ---------- */
+
+{
+  // Browsers can wait until a photo is almost on screen, so ask for it about two phone screens
+  // ahead. "root: document" keeps the margin working when the page is inside a frame.
+  const loadObserver = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.loading = 'eager';
+        loadObserver.unobserve(target);
+      }
+    },
+    { root: document, rootMargin: '1500px 0px' },
+  );
+
+  for (const photo of document.querySelectorAll('main img[loading="lazy"]')) {
+    if (photo.complete && photo.naturalWidth) continue;
+    loadObserver.observe(photo);
+    if (prefersReducedMotion()) continue;
+
+    // Stay hidden until the whole photo is here, so it never pops in or draws in strips.
+    photo.classList.add('waiting');
+    const show = () => {
+      photo.classList.remove('waiting');
+      photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+    };
+    photo.addEventListener('load', show, { once: true });
+    photo.addEventListener('error', show, { once: true });
+  }
+}
+
 /* ---------- Highlight the current section in the top bar ---------- */
 
 {

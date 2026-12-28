@@ -150,6 +150,10 @@ p.lead {
   padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 56px) clamp(32px, 5vw, 64px)
     max(5vw, 18px, calc((100vw - 1180px) / 2));
 }
+/* A photo that has not finished loading. home.js fades it in. */
+img.waiting {
+  opacity: 0;
+}
 img.zoom {
   cursor: zoom-in;
 }
