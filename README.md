@@ -13,12 +13,10 @@ Opening `index.html` directly also works.
 
 | File                                                         | What it holds                                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `index.html`                                                 | Home page                                                                      |
+| `index.html`                                                 | Home page, including work history and talks                                    |
 | `speaking.html`                                              | All Talks                                                                      |
 | `volunteering.html`                                          | All Volunteering                                                               |
 | `resume.html`, `anran-li-resume.pdf`                         | Resume, as a page and as a PDF                                                 |
-| `js/data/jobs.js`                                            | Work history shown on the home page                                            |
-| `js/data/talks.js`                                           | Talks shown on the home page                                                   |
 | `js/home.js`                                                 | Home page behavior                                                             |
 | `js/speaking.js`                                             | Copy bio buttons and topic cards on All Talks                                  |
 | `js/filters.js`                                              | Table filters on All Talks and All Volunteering                                |
@@ -33,9 +31,13 @@ Opening `index.html` directly also works.
 
 ## When something changes
 
-- **New talk:** add it to `js/data/talks.js` and to the table in `speaking.html`. Update the count at the top of that page.
-- **New job or title:** update `js/data/jobs.js`, `resume.html`, the PDF, and the bios in `speaking.html`.
+- **New talk:** add it to the Speaking section of `index.html` and to the table in `speaking.html`. Update the count at the top of that page.
+- **New job or title:** update the Experience section of `index.html`, `resume.html`, the PDF, and the bios in `speaking.html`.
 - **Speaking topics:** they appear in both `index.html` and `speaking.html`.
+
+## Testing
+
+See the [test plan](TEST-PLAN.md). It covers PC and mobile, screen sizes, and JavaScript on and off.
 
 ## Formatting
 

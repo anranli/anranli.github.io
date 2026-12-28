@@ -1,4 +1,4 @@
-// Home page. Loads after data/jobs.js, data/talks.js, and glide.js.
+// Home page. Loads after glide.js.
 
 const BAR_HEIGHT = 66; // Sticky top bar. Matches scroll-padding-top in home.css.
 const TALKS_SHOWN = 2; // Talks visible before "Show more talks". Matches .few in home.css.
@@ -12,43 +12,6 @@ const newButton = (className) => {
   button.className = className;
   return button;
 };
-
-/* ---------- Build the Experience and Speaking sections ---------- */
-
-const roleHtml = (role) => `
-  <div class="job">
-    <div class="rh"><h4>${role.title}</h4><time>${role.dates}</time></div>
-    <div>
-      <p class="team">${role.team}</p>
-      <p class="big">${role.summary}</p>
-      <ul>${role.highlights.map((item) => `<li>${item}</li>`).join('')}</ul>
-    </div>
-    <img class="shot ${role.imageShape ?? ''}" src="images/web/${role.image}" alt="${role.alt}" loading="lazy">
-  </div>`;
-
-const companyHtml = (company, index) => `
-  <article class="co ${index === 0 ? 'now' : ''}">
-    <div class="ct">
-      <a class="logo" href="${company.links[0].url}" tabindex="-1" aria-hidden="true"><img src="images/logos/${company.logo}" alt=""></a>
-      <h3>${company.links.map((link) => `<a href="${link.url}">${link.name}</a>`).join(', ')}</h3>
-      <span>${company.location}</span>
-    </div>
-    ${company.roles.map(roleHtml).join('')}
-  </article>`;
-
-const talkHtml = (talk) => `
-  <article>
-    <div class="pic"><img src="images/web/${talk.image}" alt="${talk.alt}" loading="lazy"></div>
-    <div>
-      <p class="at">${talk.tag ? `<b class="tag">${talk.tag}</b> ` : ''}<a href="${talk.eventUrl}">${talk.event}</a>, ${talk.location}, ${talk.date}</p>
-      <h4>${talk.url ? `<a href="${talk.url}">${talk.title}</a>` : talk.title}</h4>
-      <p>${talk.description}</p>
-      ${talk.url ? `<a href="${talk.url}" aria-label="${talk.linkText}: ${talk.title}">${talk.linkText}</a>` : ''}
-    </div>
-  </article>`;
-
-document.getElementById('jobs').innerHTML = COMPANIES.map(companyHtml).join('');
-document.getElementById('talks').innerHTML = TALKS.map(talkHtml).join('');
 
 /* ---------- Sections that open and close ---------- */
 
@@ -187,7 +150,7 @@ for (const card of document.querySelectorAll('.box')) {
     list.classList.toggle('few', !isExpanded);
     button.textContent = isExpanded
       ? 'Show fewer talks'
-      : `Show ${TALKS.length - TALKS_SHOWN} more talks`;
+      : `Show ${list.children.length - TALKS_SHOWN} more talks`;
     button.setAttribute('aria-expanded', isExpanded);
   };
 

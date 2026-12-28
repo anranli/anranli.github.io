@@ -21,6 +21,22 @@
     <link rel="stylesheet" href="css/page.css" />
     <link rel="stylesheet" href="css/table.css" />
     <link rel="stylesheet" href="css/speaking.css" />
+    <!-- Without JavaScript, open the topic lists and hide the filters and copy buttons. -->
+    <noscript>
+      <style>
+        .tp ul {
+          display: grid !important;
+        }
+        .tp > div {
+          cursor: auto !important;
+        }
+        .tp button::after,
+        .fil,
+        [data-from] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <nav class="top" aria-label="Page">

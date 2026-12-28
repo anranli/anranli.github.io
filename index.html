@@ -24,6 +24,15 @@
     <link rel="icon" type="image/svg+xml" href="images/logos/favicon.svg" />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <!-- Without JavaScript there are no "Show more" buttons, so show these lists right away. -->
+    <noscript>
+      <style>
+        .job ul,
+        .box .dots {
+          display: block !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -132,7 +141,315 @@
             including 6+ years leading teams. I specialize in feature development, UI, and online
             services.
           </p>
-          <div id="jobs"></div>
+          <!-- Work history, newest first. js/home.js adds the "Show more" buttons. -->
+          <div id="jobs">
+            <article class="co now">
+              <div class="ct">
+                <a class="logo" href="https://www.riotgames.com/" tabindex="-1" aria-hidden="true"
+                  ><img src="images/logos/riotgames.svg" alt=""
+                /></a>
+                <h3><a href="https://www.riotgames.com/">Riot Games</a></h3>
+                <span>Los Angeles, CA</span>
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>Senior Engineering Manager</h4>
+                  <time>Mar 2026 to now</time>
+                </div>
+                <div>
+                  <p class="team">Game Lifecycle, Player Platform</p>
+                  <p class="big">
+                    I lead three teams that build shared services and tools for all of Riot's games,
+                    spanning competitive play, game servers and game data, and the developer portal
+                    and releases.
+                  </p>
+                  <ul>
+                    <li>
+                      Shipped features for League of Legends, VALORANT, 2XKO, and R&amp;D games,
+                      including replays, match history, matchmaking, and season rewards.
+                    </li>
+                    <li>
+                      Led the migration of VALORANT to our shared matchmaking service, from
+                      algorithm design through its dark launch.
+                    </li>
+                    <li>
+                      Improved reliability for live games by driving architecture improvements and
+                      incident response.
+                    </li>
+                    <li>
+                      Set AI adoption goals for my teams, starting with a gap analysis and AI code
+                      review tooling.
+                    </li>
+                    <li>
+                      Rebuilt the Competitive team through re-chartering, planning, and staffing.
+                      Improved team health scores from about 60% to nearly 100% while delivering
+                      every quarterly commitment.
+                    </li>
+                    <li>
+                      Manage engineering managers, engineers up to principal level, and contractors
+                      across the West Coast, Central US, Europe, and Brazil. Hired an engineering
+                      manager and engineers up to staff level. Lead a management mentorship group.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot"
+                  src="images/web/work-riot.jpg"
+                  alt="Anran Li beside a golden statue at Riot Games"
+                  loading="lazy"
+                />
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>
+                    Senior Engineering Manager and Product Lead -
+                    <a href="https://2xko.riotgames.com/">2XKO</a>
+                  </h4>
+                  <time>Jul 2024 to Mar 2026</time>
+                </div>
+                <div>
+                  <p class="team">Experience Design and Application, 2XKO</p>
+                  <p class="big">
+                    I led engineering and product for UI/UX, social, engine and console, and
+                    end-to-end experiences on <a href="https://2xko.riotgames.com/">2XKO</a>, Riot's
+                    free-to-play fighting game.
+                  </p>
+                  <ul>
+                    <li>
+                      Chartered a new organization, and grew the group from one team of 7 developers
+                      to four teams of 40+. Created our roadmap through launch.
+                    </li>
+                    <li>
+                      Shipped 60+ features, including the main menu, chat, keybinds, peripherals,
+                      bot mode, and an offline mode for tournaments.
+                    </li>
+                    <li>
+                      Took the team through console certification and launch on PlayStation 5 and
+                      Xbox Series X/S.
+                    </li>
+                    <li>
+                      Replaced a patchwork of interfaces with one shared UI foundation, the subject
+                      of <a href="#featured">my GDC talk</a>.
+                    </li>
+                    <li>
+                      Set up live operations for our public alpha playtest, including load testing,
+                      monitoring and alerts, and on-call training.
+                    </li>
+                    <li>
+                      Managed engineering managers, engineers up to staff level, UX and visual
+                      designers, and contractors across the West Coast, East Coast, and Sydney.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot tall"
+                  src="images/web/work-2xko.jpg"
+                  alt="Anran Li in front of the 2XKO demo stations at an event"
+                  loading="lazy"
+                />
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>Engineering Manager&nbsp;- Unannounced Multiplayer Action Game</h4>
+                  <time>Jan 2022 to Jul 2024</time>
+                </div>
+                <div>
+                  <p class="team">Around Game, R&amp;D</p>
+                  <p class="big">
+                    I led engineering for metagame features, content, UI, and online services for a
+                    new multiplayer action game.
+                  </p>
+                  <ul>
+                    <li>
+                      Chartered the organization with our lead producer and game designer, and grew
+                      the group from one team of 10 developers to three teams of 25+.
+                    </li>
+                    <li>
+                      Shipped 25+ features for progression, social, competitive, and first-time user
+                      experience, iterating from prototype to production-ready.
+                    </li>
+                    <li>
+                      Developed foundational infrastructure and tools, such as UI framework, HUD,
+                      notifications, and feature flags.
+                    </li>
+                    <li>
+                      Established UI and services tech standards, on-call process, quality bars, and
+                      knowledge sharing rituals.
+                    </li>
+                    <li>
+                      Promoted two engineers to staff level, and grew four technical leads and a new
+                      manager.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot"
+                  src="images/web/work-unannounced.jpg"
+                  alt="Riot Games logo"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+            <article class="co">
+              <div class="ct">
+                <a class="logo" href="https://www.twitch.tv/" tabindex="-1" aria-hidden="true"
+                  ><img src="images/logos/twitch.svg" alt=""
+                /></a>
+                <h3><a href="https://www.twitch.tv/">Twitch</a></h3>
+                <span>Seattle, WA</span>
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>Engineering Manager</h4>
+                  <time>Jul 2020 to Jan 2022</time>
+                </div>
+                <div>
+                  <p class="team">Commerce</p>
+                  <p class="big">
+                    I led a team of 12 engineers to innovate new ways to support streamers,
+                    including gift subscriptions, Bits, leaderboards, and Hype Trains.
+                  </p>
+                  <ul>
+                    <li>
+                      Launched iOS Subscriptions, increasing subscriber retention by 20% and
+                      doubling creator revenue. Worked across multiple teams and with Apple to
+                      develop billing capabilities.
+                    </li>
+                    <li>
+                      Started a Checkout Strike Team that shipped 19 features and increased creator
+                      payouts by 10%. Created the model for rapid experimentation across the
+                      organization.
+                    </li>
+                    <li>
+                      Chartered and built a new 5-engineer “Community Builder” team, including
+                      defining KPIs and product roadmap.
+                    </li>
+                    <li>
+                      Co-founded and led the Women in Engineering group. Revamped the organization's
+                      hiring pipeline to improve hiring efficiency and source diverse candidates.
+                      Hired for the Internship and Apprenticeship programs.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot wide"
+                  src="images/web/work-twitch.jpg"
+                  alt="Anran Li sitting on a giant Twitch sign"
+                  loading="lazy"
+                />
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>Senior Software Engineer</h4>
+                  <time>Nov 2017 to Jul 2020</time>
+                </div>
+                <div>
+                  <p class="team">Commerce</p>
+                  <p class="big">
+                    I built full-stack features for Subscriptions, Bits, Emotes, and esports, using
+                    Golang, Amazon Web Services, GraphQL, React, and TypeScript.
+                  </p>
+                  <ul>
+                    <li>
+                      Architected the service behind the Overwatch League All-Access Pass, where
+                      fans could watch several streams at once. It later powered Subscriber-Only
+                      Streams and Squad Streaming.
+                    </li>
+                    <li>
+                      Shipped the Overwatch League All-Star Weekend, which raised $34,000 for the
+                      charity Child's Play.
+                    </li>
+                    <li>
+                      Built community leaderboards and reward integrations for watching esports,
+                      such as the Overwatch League and Heroes of the Storm Global Championship.
+                    </li>
+                    <li>
+                      Designed Holiday Cheering, where viewers unlocked exclusive emotes by cheering
+                      with Bits. We reused the technology for Pride, New Year, and other events.
+                    </li>
+                    <li>
+                      Optimized the team's instances across CPU, memory, and network usage. Merged
+                      the Amazon and Twitch data lakes by creating an ETL process.
+                    </li>
+                    <li>
+                      Onboarded and mentored 4 engineers. Designed and mentored an internship
+                      project.
+                    </li>
+                    <li>
+                      Won first place at the company hackathon for /gift, a chat command for gifting
+                      subscriptions.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot wide"
+                  src="images/web/work-owl.jpg"
+                  alt="Overwatch League and Twitch logos over a cheering esports crowd"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+            <article class="co">
+              <div class="ct">
+                <a class="logo" href="https://www.microsoft.com/" tabindex="-1" aria-hidden="true"
+                  ><img src="images/logos/microsoft.svg" alt=""
+                /></a>
+                <h3>
+                  <a href="https://www.microsoft.com/">Microsoft</a>,
+                  <a href="https://www.halowaypoint.com/343-industries"
+                    >343 Industries (now Halo Studios)</a
+                  >
+                </h3>
+                <span>Redmond, WA</span>
+              </div>
+              <div class="job">
+                <div class="rh">
+                  <h4>Software Engineer - <a href="https://www.halowaypoint.com/">Halo</a></h4>
+                  <time>Jul 2015 to Nov 2017</time>
+                </div>
+                <div>
+                  <p class="team">Online Engagement</p>
+                  <p class="big">
+                    I shipped matchmaking, progression, profile, and other online services for
+                    <a href="https://www.xbox.com/games/halo-5-guardians">Halo 5</a>,
+                    <a href="https://www.xbox.com/games/store/halo-wars-2/9NBLGGH5WMKM"
+                      >Halo Wars 2</a
+                    >, and <a href="https://www.xbox.com/games/halo-infinite">Halo Infinite</a>,
+                    using C# and Azure.
+                  </p>
+                  <ul>
+                    <li>
+                      Architected the studio's first A/B testing platform, and executed experiments
+                      that increased engagement and retention for Halo 5.
+                    </li>
+                    <li>
+                      Created all the stats, matchmaking, ranked, and XP features and systems for
+                      Halo Wars 2, including implementing a real-time stats pipeline and TrueSkill
+                      matchmaking algorithms.
+                    </li>
+                    <li>
+                      Built machine learning matchmaking (TrueSkill 2) for Halo Infinite with
+                      Microsoft Research, from model training to the skill and ranking APIs.
+                    </li>
+                    <li>
+                      Created a test automation framework that simulated streamed game events and
+                      API calls.
+                    </li>
+                    <li>
+                      Updated message processing, retry systems (Azure Queues), and the player
+                      appearance, preferences, and profile APIs.
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="shot"
+                  src="images/web/work-halo.jpg"
+                  alt="Anran Li beside a life-size Master Chief statue"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
           <div class="sk">
             <div class="tile edu">
               <h3>Education</h3>
@@ -458,7 +775,280 @@
               >
             </div>
           </div>
-          <div class="main" id="talks"></div>
+          <!--
+            Talks, newest first. speaking.html has its own table, so add new talks in both places.
+            Before "Show more talks" is clicked, only the 3rd and 4th talks show (.few in home.css).
+          -->
+          <div class="main" id="talks">
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-thinkingdata.jpg"
+                  alt="Anran Li speaking at ThinkingData Summit 2026, beside a slide that reads Track, Design, Improve"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a
+                    href="https://www.pocketgamer.biz/thinkingdata-summit-global-studios-coming-together-to-rethink-liveops-and-data-during-gdc/"
+                    >ThinkingData Summit</a
+                  >, San Francisco, USA, Mar 2026
+                </p>
+                <h4>
+                  <a
+                    href="https://www.pocketgamer.biz/thinkingdata-summit-global-studios-coming-together-to-rethink-liveops-and-data-during-gdc/"
+                    >Putting Data and AI to Work in Your Game</a
+                  >
+                </h4>
+                <p>
+                  Every match, click, and quit tells you something about your players. In this talk,
+                  I share how data and AI have shaped the games and products I've worked on, and how
+                  you can put them to work in your own game. We'll cover three areas: tracking what
+                  your players are doing, designing more engaging experiences, and running
+                  experiments to make your game better. I'll walk through real examples, like
+                  mapping new players' first actions and onboarding them with bots in 2XKO, and
+                  experimenting with skill and matchmaking in Halo&nbsp;5. You'll leave with
+                  practical ideas to try in your own game.
+                </p>
+                <a
+                  href="https://www.pocketgamer.biz/thinkingdata-summit-global-studios-coming-together-to-rethink-liveops-and-data-during-gdc/"
+                  aria-label="Event info: Putting Data and AI to Work in Your Game"
+                  >Event info</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-gic.jpg"
+                  alt="Anran Li and Victoria Caña talking on stage at Game Industry Conference in Poznań"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://gic.gd/">Game Industry Conference</a>, Poznań, Poland, Oct 2025
+                </p>
+                <h4>
+                  <a href="https://x.com/anranli_/status/1981857317667967010"
+                    >Menus to Metagame: Building Features Beyond Core Gameplay</a
+                  >
+                </h4>
+                <p>
+                  The player experience doesn't start when the match begins or end when it's over.
+                  Game features and around game systems, like UI, cosmetics, social, and
+                  progression, are core to how players engage, express themselves, and stay
+                  connected over time. In this talk, we'll explore what it takes to design and ship
+                  game features at scale: the creative prototyping process that keeps player
+                  experience at the core, how cross-functional teams can bring these features to
+                  life, what a full feature development cycle looks like, and some first-hand
+                  examples from our experience at Riot Games, Pokémon, and Halo.
+                  <small class="credit">Photo: Oskar Speruda</small>
+                </p>
+                <a
+                  href="https://x.com/anranli_/status/1981857317667967010"
+                  aria-label="See the post: Menus to Metagame: Building Features Beyond Core Gameplay"
+                  >See the post</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-pax.jpg"
+                  alt="Anran Li laughing with two panelists on stage at PAX West 2024"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://west.paxsite.com/">PAX West</a>, Seattle, USA, Sep 2024 and Sep
+                  2025
+                </p>
+                <h4>
+                  <a href="https://www.youtube.com/watch?v=fcrYw-fk1Zg"
+                    >Career Paths into the Video Game Industry</a
+                  >
+                </h4>
+                <p>
+                  The video game industry is mysterious and competitive to get into. We're here to
+                  help demystify the process! Come learn how we got started in the games industry,
+                  and we'll share some tips on how you can as well. We'll discuss the interview
+                  process and how to improve your chances, as well as a few less conventional ways
+                  to break into the industry.
+                </p>
+                <a
+                  href="https://www.youtube.com/watch?v=fcrYw-fk1Zg"
+                  aria-label="Watch the 2024 panel: Career Paths into the Video Game Industry"
+                  >Watch the 2024 panel</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-sinfo.jpg"
+                  alt="Anran Li speaking on stage to a full audience at SINFO in Lisbon"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <b class="tag">Keynote</b> <a href="https://sinfo.org/">SINFO</a>, Lisbon,
+                  Portugal, Feb 2025
+                </p>
+                <h4>
+                  <a href="https://www.youtube.com/watch?v=03m8UZt0Bjs"
+                    >Lessons from Building My Dream Career as an Engineer in Video Games</a
+                  >
+                </h4>
+                <p>
+                  Anran has a dream career as an engineer on video games, with roles at Halo,
+                  Twitch, and Riot Games. She will share her inspiration that drew her to the
+                  industry, insights into how it's really like working on games, and tips on
+                  navigating career decisions. Anran will also share some general career advice such
+                  as how to land that next position, finding mentors, sponsors, and allies at your
+                  workplace, and how to level up for promotions.
+                </p>
+                <a
+                  href="https://www.youtube.com/watch?v=03m8UZt0Bjs"
+                  aria-label="Watch the talk: Lessons from Building My Dream Career as an Engineer in Video Games"
+                  >Watch the talk</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-pax-women.jpg"
+                  alt="PAX West banner: August 30 to September 2, 2024, Seattle, WA"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://west.paxsite.com/">PAX West</a>, Seattle, USA, Sep 2024
+                </p>
+                <h4>Women in Games: Past, Present, and Future</h4>
+                <p>
+                  How has female representation in video games and the studios behind them evolved
+                  over time? Through a blend of personal experiences, industry analysis, and
+                  cultural observations, this panel will explore the changing landscape of gender
+                  diversity within games and discuss the collective steps needed for women to
+                  achieve greater representation and empowerment.
+                  <small class="credit"
+                    >Image:
+                    <a href="https://store.steampowered.com/sale/paxwest24"
+                      >PAX West 2024 on Steam</a
+                    ></small
+                  >
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-gameaccess.jpg"
+                  alt="Game Access 2024 speaker card for Anran Li, Engineering Manager at Riot Games"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://game-access.com/">Game Access</a>, Brno, Czech Republic, May 2024
+                </p>
+                <h4>
+                  <a href="https://24.game-access.com/conference/speakers/anran-li/"
+                    >How to Land a Job in Games, from a Hiring Manager's Perspective</a
+                  >
+                </h4>
+                <p>
+                  Interested in starting a career in games? Or improving your chances for your next
+                  job search? Come learn from a technical hiring manager on what they look for when
+                  evaluating candidates. We'll cover topics such as making your application stand
+                  out, networking, resume tips, behavioral interviews, technical interviews, and
+                  more!
+                </p>
+                <a
+                  href="https://24.game-access.com/conference/speakers/anran-li/"
+                  aria-label="Event info: How to Land a Job in Games, from a Hiring Manager's Perspective"
+                  >Event info</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-girlgeek.jpg"
+                  alt="Video panel with Anran Li, Jessica Burns, and Brenda Garcia Lemus"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://elevate.girlgeek.io/">Girl Geek X Elevate</a>, Virtual, Mar 2024
+                </p>
+                <h4>
+                  <a href="https://www.youtube.com/watch?v=DMo7duQ4Roo"
+                    >Strategic Storytelling Using Data</a
+                  >
+                </h4>
+                <p>
+                  Having mastered the art of understanding and leveraging data to enhance their
+                  roles and projects, this fireside chat session kicks off with personal stories of
+                  their career journeys, revealing the paths that led them to their current
+                  positions. Panelists will share how they strategically harnessed data in their
+                  roles, recounting anecdotes of how they turned insights into impactful results. As
+                  the conversation unfolds, expect to hear captivating stories of innovation, from
+                  hackathons to projects (and side projects!), that have left a lasting mark on the
+                  companies they've contributed to. Fueled by the energy of collaborative
+                  conversation, dive into the world of data-driven strategic storytelling with a
+                  unique twist to spark insightful discussions.
+                </p>
+                <a
+                  href="https://www.youtube.com/watch?v=DMo7duQ4Roo"
+                  aria-label="Watch the panel: Strategic Storytelling Using Data"
+                  >Watch the panel</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="pic">
+                <img
+                  src="images/web/talk-comiccon.jpg"
+                  alt="Anran Li at the panel table at San Diego Comic-Con"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <p class="at">
+                  <a href="https://www.comic-con.org/cc/">San Diego Comic-Con</a>, San Diego, USA,
+                  Jul 2023
+                </p>
+                <h4>
+                  <a
+                    href="https://comiccon2023.sched.com/event/1OX7W/career-paths-into-game-development"
+                    >Career Paths into Game Development</a
+                  >
+                </h4>
+                <p>
+                  As the business of video games now surpasses the annual revenues of both film and
+                  music combined, public interest in pursuing a career in the game industry has
+                  increased in recent years. This has spawned a wide variety of educational and
+                  vocational options for individuals to pursue game development, but how exactly
+                  does one get the knowledge they need and then find a job in this very competitive
+                  industry? Learn from veteran game industry professionals about what it takes to
+                  launch a game development career and how there are many paths into the industry.
+                </p>
+                <a
+                  href="https://comiccon2023.sched.com/event/1OX7W/career-paths-into-game-development"
+                  aria-label="Panel info: Career Paths into Game Development"
+                  >Panel info</a
+                >
+              </div>
+            </article>
+          </div>
           <div class="arch">
             <a class="btn" href="speaking.html">See all talks</a
             ><a class="btn line" href="speaking.html#organizers">For event organizers</a>
@@ -736,8 +1326,6 @@
         ><button type="button">Close</button>
       </p>
     </dialog>
-    <script src="js/data/jobs.js"></script>
-    <script src="js/data/talks.js"></script>
     <script src="js/glide.js"></script>
     <script src="js/home.js"></script>
   </body>
