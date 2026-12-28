@@ -273,6 +273,54 @@ img.zoom:focus-visible {
   color: #10291f;
   transform: translateY(-2px);
 }
+/* Back to the top: the name on wide screens, a round button on phones. */
+.bar .home {
+  font-family: Gabarito, Figtree, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 10px 0 -20px;
+}
+.up {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #0a241b;
+  box-shadow:
+    0 0 0 1px #ffffff59,
+    0 4px 14px #0000004d;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+.up.on {
+  visibility: visible;
+  opacity: 1;
+}
+.up svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media screen and (max-width: 800px) {
+  .bar .home {
+    display: none;
+  }
+  .up {
+    display: grid;
+  }
+}
 .bar .ics {
   margin-left: auto;
 }
@@ -284,7 +332,7 @@ img.zoom:focus-visible {
   display: none;
   margin-top: 22px;
 }
-@media (max-width: 940px) {
+@media (max-width: 1080px) {
   .bar .ics {
     display: none;
   }

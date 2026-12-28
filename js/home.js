@@ -265,15 +265,19 @@ if (!document.hidden && !prefersReducedMotion()) {
   }
 }
 
-/* ---------- Highlight the current section in the top bar ---------- */
+/* ---------- Highlight the current section, and show the "Back to top" button ---------- */
 
 {
-  const navItems = [...document.querySelectorAll('.bar a[href^="#"]')].map((link) => ({
+  const navItems = [...document.querySelectorAll('.bar a[href^="#"]:not(.home)')].map((link) => ({
     link,
     section: document.querySelector(link.hash),
   }));
 
+  const upButton = document.querySelector('.up');
+
   const updateCurrent = () => {
+    upButton.classList.toggle('on', scrollY > innerHeight * 0.8);
+
     let current = null;
     for (const { link, section } of navItems) {
       if (section.getBoundingClientRect().top < innerHeight * 0.4) current = link;
