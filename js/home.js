@@ -1,4 +1,4 @@
-// Home page. Loads after glide.js.
+// Home page. Loads after glide.js and unfold.js.
 
 const BAR_HEIGHT = 66; // Sticky top bar. Matches scroll-padding-top in home.css.
 const DOUBLE_TAP_MS = 500; // A second tap on "Show more" or "Show less" this soon is ignored.
@@ -15,73 +15,6 @@ const newButton = (className) => {
 };
 
 /* ---------- Sections that open and close ---------- */
-
-// Opens or closes `box` by toggling its "open" class. The box grows to its new height
-// while the elements matching `itemSelector` fade in. Closing plays it backwards.
-const growAnimations = new WeakMap();
-
-const unfold = (box, isOpening, itemSelector) => {
-  const items = () => [...box.querySelectorAll(itemSelector)];
-  const stopItemAnimations = () => {
-    for (const item of items()) item.getAnimations().forEach((animation) => animation.cancel());
-  };
-
-  if (prefersReducedMotion()) {
-    box.classList.toggle('open', isOpening);
-    return;
-  }
-
-  const startHeight = box.offsetHeight;
-  growAnimations.get(box)?.cancel();
-  box.classList.toggle('open', isOpening);
-  const endHeight = box.offsetHeight;
-  // Keep the content visible while closing. "open" comes off when the animation ends.
-  if (!isOpening) box.classList.add('open');
-  box.style.overflow = 'clip';
-
-  const duration = Math.min(900, 480 + Math.abs(endHeight - startHeight) * 0.7);
-  const grow = box.animate([{ height: `${startHeight}px` }, { height: `${endHeight}px` }], {
-    duration: isOpening ? duration : duration * 0.75,
-    easing: 'cubic-bezier(.35, .05, .2, 1)',
-  });
-  growAnimations.set(box, grow);
-
-  items().forEach((item, index) => {
-    if (isOpening) {
-      item.animate(
-        [
-          { opacity: 0, transform: 'translateY(-8px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        {
-          duration: 520,
-          delay: 120 + Math.min(index, 8) * 70,
-          easing: 'ease-out',
-          fill: 'backwards',
-        },
-      );
-    } else {
-      item.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 240,
-        easing: 'ease-out',
-        fill: 'both',
-      });
-    }
-  });
-
-  grow.onfinish = () => {
-    if (!isOpening) {
-      box.classList.remove('open');
-      stopItemAnimations();
-    }
-    box.style.overflow = '';
-    growAnimations.delete(box);
-  };
-  grow.oncancel = () => {
-    if (!isOpening) stopItemAnimations();
-    box.style.overflow = '';
-  };
-};
 
 // Adds a "Show more" button after `anchor` that opens and closes `box`.
 const addShowMore = (box, anchor, name) => {
@@ -304,6 +237,30 @@ if (!document.hidden && !prefersReducedMotion()) {
   const viewerImage = viewer.querySelector('img');
   const newTabLink = viewer.querySelector('a');
 
+  // An open photo counts as a step in the browser history, so the Back button closes the photo
+  // instead of leaving the page.
+  let isGoingBack = false;
+  let openNext = null; // A photo clicked while going back
+  const addHistoryStep = () => {
+    if (history.state?.photo) return;
+    try {
+      history.pushState({ photo: true }, '');
+    } catch {
+      // Some embedded previews block history changes. The photo still opens and closes.
+    }
+  };
+  addEventListener('popstate', () => {
+    isGoingBack = false;
+    if (viewer.open && !history.state?.photo) viewer.close();
+    openNext?.();
+    openNext = null;
+  });
+
+  // Hide the photo until all of it is here, so it never draws in strips.
+  for (const type of ['load', 'error']) {
+    viewerImage.addEventListener(type, () => viewer.classList.remove('loading'));
+  }
+
   for (const photo of document.querySelectorAll(
     '.hero > img, .games img, .jam img, .feat > img, .pic img, img.shot',
   )) {
@@ -311,17 +268,28 @@ if (!document.hidden && !prefersReducedMotion()) {
     const fullSizeUrl = photo.getAttribute('src').replace('/web/', '/full/');
 
     const openViewer = () => {
+      // The last photo is still leaving the browser history, so wait for that to finish.
+      if (isGoingBack) {
+        openNext = openViewer;
+        return;
+      }
+      viewer.classList.add('loading');
       viewerImage.src = fullSizeUrl;
       viewerImage.alt = photo.alt;
       newTabLink.href = fullSizeUrl;
       viewer.showModal();
+      addHistoryStep();
     };
 
     photo.classList.add('zoom');
     photo.tabIndex = 0;
     photo.setAttribute('role', 'button');
     photo.setAttribute('aria-label', `View full size: ${photo.alt}`);
-    photo.addEventListener('click', openViewer);
+    photo.addEventListener('click', () => {
+      openViewer();
+      // The browser focuses the first button, which looks already selected after a click or tap.
+      viewer.focus();
+    });
     photo.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
@@ -334,7 +302,14 @@ if (!document.hidden && !prefersReducedMotion()) {
   });
   // This runs just after closing. Another photo may already be open by then, so leave it alone.
   viewer.addEventListener('close', () => {
-    if (!viewer.open) viewerImage.removeAttribute('src');
+    // Going back twice would leave the page.
+    if (viewer.open || isGoingBack) return;
+    viewerImage.removeAttribute('src');
+    // Closed with a button, a click, or Escape: take the photo's step out of the history too.
+    if (history.state?.photo) {
+      isGoingBack = true;
+      history.back();
+    }
   });
 }
 

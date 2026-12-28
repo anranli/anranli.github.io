@@ -21,6 +21,7 @@ Opening `index.html` directly also works.
 | `js/speaking.js`                                             | Copy bio buttons and topic cards on All Talks                                  |
 | `js/filters.js`                                              | Table filters on All Talks and All Volunteering                                |
 | `js/glide.js`                                                | Smooth jumps between sections                                                  |
+| `js/unfold.js`                                               | Smooth opening and closing of sections                                         |
 | `css/home.css`                                               | Home page styles                                                               |
 | `css/page.css`                                               | Styles shared by the other three pages                                         |
 | `css/table.css`                                              | Tables and filters                                                             |
@@ -35,6 +36,8 @@ Opening `index.html` directly also works.
 - **New volunteering:** add it to the Volunteering section of `index.html`, the table in `volunteering.html`, the Volunteering section of `resume.html`, and the PDF. Update the two counts in `volunteering.html`: the line under the title and the number of results.
 - **New job or title:** update the Experience section of `index.html`, `resume.html`, the PDF, and the bios in `speaking.html`.
 - **Speaking topics:** update them in both `index.html` and `speaking.html`.
+
+- **Anything in the `css` or `js` folder:** raise the number after `?v=` in all four HTML files, such as `?v=1` to `?v=2`. This makes browsers load the new files right away. Otherwise returning visitors can see the new page with its old styling for up to 10 minutes.
 
 ## Testing
 

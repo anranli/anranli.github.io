@@ -22,8 +22,8 @@
     <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="images/logos/favicon.svg" />
-    <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/fonts.css?v=1" />
+    <link rel="stylesheet" href="css/home.css?v=1" />
     <!-- Without JavaScript there are no "Show more" buttons, so show these lists right away. -->
     <noscript>
       <style>
@@ -1316,18 +1316,20 @@
     </main>
     <!-- Phones have no room for the name in the top bar, so they get this button instead. -->
     <a class="up" href="#top" aria-label="Back to top"
-      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" /></svg
     ></a>
     <footer><div class="in">© Anran Li. Opinions are my own.</div></footer>
 
-    <dialog id="view" aria-label="Full-size image">
+    <dialog id="view" tabindex="-1" aria-label="Full-size image">
       <img alt="" />
       <p>
         <a target="_blank" rel="noopener">Open image in new tab</a
         ><button type="button">Close</button>
       </p>
     </dialog>
-    <script src="js/glide.js"></script>
-    <script src="js/home.js"></script>
+    <script src="js/glide.js?v=1"></script>
+    <script src="js/unfold.js?v=1"></script>
+    <script src="js/home.js?v=1"></script>
   </body>
 </html>

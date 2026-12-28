@@ -5,7 +5,7 @@ Test on both PC and mobile, with JavaScript on and off. The checks marked **Site
 | When                                | What to run                                                               |
 | ----------------------------------- | ------------------------------------------------------------------------- |
 | Small text edit                     | Read the changed part on a PC and a phone, and click any link you touched |
-| New section, page, or layout change | Parts A, B, C, and F at the quick sizes, then B1 at every size            |
+| New section, page, or layout change | Parts A, B, C, F, and G at the quick sizes, then B1 at every size         |
 | Before a launch or a big push       | Everything, on every device in the "Before a launch" column               |
 | Every few months                    | A3 and Part E, since outside links break and facts go stale               |
 
@@ -45,17 +45,18 @@ The layout changes at several widths between 640 and 1060, so drag the window sl
 
 ## A. Clicks and links
 
-| #   | Check                        | How                                                                              | Passes when                                                                                 |
-| --- | ---------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| A1  | Every button                 | Click each one twice                                                             | It does what its label says, and the second click undoes it if it opens something           |
-| A2  | Links between your own pages | Click each one                                                                   | The right page opens at the right section, with the heading not hidden behind the top bar   |
-| A3  | Outside links                | Open each one                                                                    | The page loads and is about what the link says, with no 404s                                |
-| A4  | Photos that enlarge          | Open each, then close with the Close button, the Escape key, and a click outside | The right photo opens, and all three ways close it                                          |
-| A5  | Copy buttons                 | Click, then paste somewhere                                                      | The full text pastes, and the button confirms the copy                                      |
-| A6  | Filters                      | Try each filter, two together, a pair with no matches, then clear                | The count matches the rows, no matches shows a message, and clearing brings everything back |
-| A7  | Contact links                | Click each one                                                                   | It reaches the right profile or address                                                     |
-| A8  | Back button                  | Click into a page, then go back                                                  | You return to where you were                                                                |
-| A9  | Random use                   | Click, scroll, type, and resize at random for a few minutes                      | Nothing gets stuck, half open, or blank, and the browser console shows no errors            |
+| #   | Check                         | How                                                                              | Passes when                                                                                 |
+| --- | ----------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| A1  | Every button                  | Click each one twice                                                             | It does what its label says, and the second click undoes it if it opens something           |
+| A2  | Links between your own pages  | Click each one                                                                   | The right page opens at the right section, with the heading not hidden behind the top bar   |
+| A3  | Outside links                 | Open each one                                                                    | The page loads and is about what the link says, with no 404s                                |
+| A4  | Photos that enlarge           | Open each, then close with the Close button, the Escape key, and a click outside | The right photo opens, and all three ways close it                                          |
+| A5  | Copy buttons                  | Click, then paste somewhere                                                      | The full text pastes, and the button confirms the copy                                      |
+| A6  | Filters                       | Try each filter, two together, a pair with no matches, then clear                | The count matches the rows, no matches shows a message, and clearing brings everything back |
+| A7  | Contact links                 | Click each one                                                                   | It reaches the right profile or address                                                     |
+| A8  | Back button                   | Click into a page, then go back                                                  | You return to where you were                                                                |
+| A9  | Back button with a photo open | Open a photo on a phone, then go back                                            | The photo closes and you stay on the page                                                   |
+| A10 | Random use                    | Click, scroll, type, and resize at random for a few minutes                      | Nothing gets stuck, half open, or blank, and the browser console shows no errors            |
 
 ## B. Screens and layout
 
@@ -121,6 +122,19 @@ In Chrome or Edge, press F12, then Ctrl+Shift+P, run "Disable JavaScript", and r
 | F5  | Links on every page    | Page links, section links, outside links, and the resume PDF all work                                        |
 | F6  | Layout on every page   | No blank gaps, faded text, or "Show more" buttons                                                            |
 
+## G. Look and feel
+
+Look at every page yourself, and record the screen for the checks that move so you can play them back slowly.
+
+| #   | Check                     | How                                                     | Passes when                                                                   |
+| --- | ------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| G1  | Spacing and alignment     | Scroll each page at the quick sizes                     | Matching sections have the same space above and below, and left edges line up |
+| G2  | Text details              | Read the small text, such as dates and places           | No stray spaces, and no line starts with a comma                              |
+| G3  | Movement                  | Record a tap on everything that opens, closes, or jumps | Nothing flashes, snaps, or moves under your finger                            |
+| G4  | Slow connection           | Set the network to Slow 4G, then scroll and open photos | Photos fade in whole, and buttons don't move                                  |
+| G5  | After a tap               | Tap each button on a phone                              | Nothing looks stuck, already selected, or highlighted                         |
+| G6  | Same thing, same behavior | Compare parts that appear on more than one page         | They look and move the same way                                               |
+
 ## Site: what to check on each page
 
 | Page             | Check these                                                                                                                                                                            |
@@ -131,5 +145,7 @@ In Chrome or Edge, press F12, then Ctrl+Shift+P, run "Disable JavaScript", and r
 | Resume           | The PDF, links, and print preview. It shouldn't show a phone number or email                                                                                                           |
 
 ## After it goes live
+
+**Returning visitors:** before you push, open the live site in a normal tab. After the push, click the address bar and press Enter instead of refreshing. The page should look right, with no missing styles or oversized icons. If it doesn't, check that the `?v=` number was raised in all four HTML files.
 
 Repeat A2, A3, B6, and E7 on <https://anranli.github.io/>. Links, icons, and preview pictures can work in a draft and break once the site moves.

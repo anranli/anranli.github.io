@@ -34,11 +34,14 @@ for (const button of document.querySelectorAll('[data-from]')) {
 }
 
 // Topic cards collapse on phones only. The CSS keeps them open on wider screens.
+// Loads after glide.js and unfold.js.
 const phone = matchMedia('(max-width: 640px)');
 for (const card of document.querySelectorAll('.tp > div')) {
   card.addEventListener('click', () => {
     if (!phone.matches) return;
-    const isOpen = card.classList.toggle('open');
-    card.querySelector('button').setAttribute('aria-expanded', isOpen);
+    const button = card.querySelector('button');
+    const isOpening = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', isOpening);
+    unfold(card, isOpening, 'li');
   });
 }
