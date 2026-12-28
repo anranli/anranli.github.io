@@ -29,11 +29,12 @@ Opening `index.html` directly also works.
 | `images/full`                                                | Full-size photos that open when you click one. Same file names as `images/web` |
 | `images/logos`                                               | Company, organization, and site icons                                          |
 
-## When something changes
+## When there are updates
 
-- **New talk:** add it to the Speaking section of `index.html` and to the table in `speaking.html`. Update the count at the top of that page.
+- **New talk:** add it to the Speaking section of `index.html` and to the table in `speaking.html`. Update the two counts in `speaking.html`: the line under the title and the number of results.
+- **New volunteering:** add it to the Volunteering section of `index.html`, the table in `volunteering.html`, the Volunteering section of `resume.html`, and the PDF. Update the two counts in `volunteering.html`: the line under the title and the number of results.
 - **New job or title:** update the Experience section of `index.html`, `resume.html`, the PDF, and the bios in `speaking.html`.
-- **Speaking topics:** they appear in both `index.html` and `speaking.html`.
+- **Speaking topics:** update them in both `index.html` and `speaking.html`.
 
 ## Testing
 
