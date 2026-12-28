@@ -3,17 +3,31 @@
 // Copy buttons. `data-from` names the element whose text is copied.
 for (const button of document.querySelectorAll('[data-from]')) {
   const label = button.textContent;
+  let resetTimer;
+
+  // Swap the words softly: the button keeps its size, and the new words fade in.
+  const setLabel = (text) => {
+    button.style.minWidth = `${button.offsetWidth}px`;
+    button.textContent = text;
+    if (prefersReducedMotion()) return;
+    button.animate([{ color: 'transparent' }, {}], { duration: 300, easing: 'ease-out' });
+  };
+
   button.addEventListener('click', async () => {
     const source = document.getElementById(button.dataset.from);
     try {
       await navigator.clipboard.writeText(source.innerText.trim());
-      button.textContent = 'Copied';
+      setLabel('Copied');
     } catch {
       // No clipboard access: select the text so it can be copied by hand.
       getSelection().selectAllChildren(source);
-      button.textContent = 'Selected, now copy';
+      setLabel('Selected, now copy');
     }
-    setTimeout(() => (button.textContent = label), 1800);
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      setLabel(label);
+      button.style.minWidth = '';
+    }, 1800);
   });
 }
 
