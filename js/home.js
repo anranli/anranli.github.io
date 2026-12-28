@@ -1,6 +1,7 @@
 // Home page. Loads after glide.js.
 
 const BAR_HEIGHT = 66; // Sticky top bar. Matches scroll-padding-top in home.css.
+const DOUBLE_TAP_MS = 500; // A second tap on "Show more" or "Show less" this soon is ignored.
 const TALKS_SHOWN = 2; // Talks visible before "Show more talks". Matches .few in home.css.
 
 // Text of an element without the line breaks and indentation in the HTML file.
@@ -86,6 +87,7 @@ const unfold = (box, isOpening, itemSelector) => {
 const addShowMore = (box, anchor, name) => {
   const button = newButton('tog');
   let isOpen = false;
+  let lastToggle = -Infinity;
 
   const updateLabel = () => {
     button.textContent = isOpen ? 'Show less' : 'Show more';
@@ -93,12 +95,16 @@ const addShowMore = (box, anchor, name) => {
     button.setAttribute('aria-label', `${button.textContent}: ${name}`);
   };
 
-  button.addEventListener('click', () => {
+  button.addEventListener('click', (event) => {
+    // Count a double tap as one tap. Otherwise the second tap undoes the first.
+    if (event.timeStamp - lastToggle < DOUBLE_TAP_MS) return;
+    lastToggle = event.timeStamp;
+
     isOpen = !isOpen;
     updateLabel();
     const startsAboveScreen = box.getBoundingClientRect().top < BAR_HEIGHT;
-    // The glide changes the box after a short delay. Another click can come first, so use the
-    // latest state then, or the button and the box could disagree.
+    // The glide changes the box after a short delay. On a slow phone another tap can come first,
+    // so use the latest state then, or the button and the box could disagree.
     if (!isOpen && startsAboveScreen) glide(box, () => box.classList.toggle('open', isOpen));
     else unfold(box, isOpen, 'ul > li, .shot, .desc ~ p');
   });
