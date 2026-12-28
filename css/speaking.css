@@ -187,7 +187,6 @@ button.btn {
   margin-top: 14px;
   min-height: 44px;
   font-size: 16px;
-  justify-content: center;
   transition: filter 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
@@ -199,6 +198,16 @@ button.btn {
 }
 .kit .btn:active {
   filter: brightness(0.94);
+}
+.copy-message {
+  margin-left: 12px;
+  font-size: 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.copy-message.on {
+  opacity: 1;
 }
 @media (max-width: 760px) {
   .tp {

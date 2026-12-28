@@ -1,33 +1,35 @@
 // All Talks page: copy-bio buttons and the topic cards that collapse on phones.
 
-// Copy buttons. `data-from` names the element whose text is copied.
+// Copy buttons. `data-from` names the element whose text is copied. The button itself never
+// changes. A short message fades in beside it, and screen readers announce it.
 for (const button of document.querySelectorAll('[data-from]')) {
-  const label = button.textContent;
-  let resetTimer;
+  const message = document.createElement('span');
+  message.className = 'copy-message';
+  message.setAttribute('role', 'status');
+  button.after(message);
+  let hideTimer;
 
-  // Swap the words softly: the button keeps its size, and the new words fade in.
-  const setLabel = (text) => {
-    button.style.minWidth = `${button.offsetWidth}px`;
-    button.textContent = text;
-    if (prefersReducedMotion()) return;
-    button.animate([{ color: 'transparent' }, {}], { duration: 300, easing: 'ease-out' });
+  const showMessage = (text) => {
+    message.textContent = text;
+    message.classList.add('on');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      message.classList.remove('on');
+      // Empty it once it has faded out, so the next copy is announced again.
+      hideTimer = setTimeout(() => (message.textContent = ''), 300);
+    }, 2000);
   };
 
   button.addEventListener('click', async () => {
     const source = document.getElementById(button.dataset.from);
     try {
       await navigator.clipboard.writeText(source.innerText.trim());
-      setLabel('Copied');
+      showMessage('✓ Copied');
     } catch {
       // No clipboard access: select the text so it can be copied by hand.
       getSelection().selectAllChildren(source);
-      setLabel('Selected, now copy');
+      showMessage('Selected, now copy');
     }
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => {
-      setLabel(label);
-      button.style.minWidth = '';
-    }, 1800);
   });
 }
 
