@@ -117,6 +117,16 @@ header a:is(:hover, :focus-visible) {
   }
 }
 @media print {
+  /* Keep each heading on the same page as the text below it. */
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  li,
+  p {
+    break-inside: avoid;
+  }
   .top,
   footer {
     display: none;

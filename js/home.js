@@ -97,7 +97,9 @@ const addShowMore = (box, anchor, name) => {
     isOpen = !isOpen;
     updateLabel();
     const startsAboveScreen = box.getBoundingClientRect().top < BAR_HEIGHT;
-    if (!isOpen && startsAboveScreen) glide(box, () => box.classList.remove('open'));
+    // The glide changes the box after a short delay. Another click can come first, so use the
+    // latest state then, or the button and the box could disagree.
+    if (!isOpen && startsAboveScreen) glide(box, () => box.classList.toggle('open', isOpen));
     else unfold(box, isOpen, 'ul > li, .shot, .desc ~ p');
   });
 
@@ -288,7 +290,10 @@ if (!document.hidden && !prefersReducedMotion()) {
   viewer.addEventListener('click', (event) => {
     if (event.target !== newTabLink) viewer.close();
   });
-  viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
+  // This runs just after closing. Another photo may already be open by then, so leave it alone.
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) viewerImage.removeAttribute('src');
+  });
 }
 
 /* ---------- Small text and link fixes ---------- */
