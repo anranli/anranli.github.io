@@ -126,14 +126,16 @@ In Chrome or Edge, press F12, then Ctrl+Shift+P, run "Disable JavaScript", and r
 
 Look at every page yourself, and record the screen for the checks that move so you can play them back slowly.
 
-| #   | Check                     | How                                                     | Passes when                                                                   |
-| --- | ------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| G1  | Spacing and alignment     | Scroll each page at the quick sizes                     | Matching sections have the same space above and below, and left edges line up |
-| G2  | Text details              | Read the small text, such as dates and places           | No stray spaces, and no line starts with a comma                              |
-| G3  | Movement                  | Record a tap on everything that opens, closes, or jumps | Nothing flashes, snaps, or moves under your finger                            |
-| G4  | Slow connection           | Set the network to Slow 4G, then scroll and open photos | Photos fade in whole, and buttons don't move                                  |
-| G5  | After a tap               | Tap each button on a phone                              | Nothing looks stuck, already selected, or highlighted                         |
-| G6  | Same thing, same behavior | Compare parts that appear on more than one page         | They look and move the same way                                               |
+| #   | Check                     | How                                                     | Passes when                                                                           |
+| --- | ------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| G1  | Spacing and alignment     | Scroll each page at the quick sizes                     | Matching sections have the same space above and below, and left edges line up         |
+| G2  | Text details              | Read the small text, such as dates and places           | No stray spaces, and no line starts with a comma                                      |
+| G3  | Movement                  | Record a tap on everything that opens, closes, or jumps | Nothing flashes, snaps, or moves under your finger                                    |
+| G4  | Slow connection           | Set the network to Slow 4G, then scroll and open photos | Photos fade in whole, and buttons don't move                                          |
+| G5  | After a tap               | Tap each button on a phone                              | Nothing looks stuck, already selected, or highlighted                                 |
+| G6  | Back to top on a phone    | Scroll down, then up a little                           | The arrow button shows only when you scroll up, and never covers text on the way down |
+| G7  | One main button           | Look at each screen as you scroll                       | At most one solid orange button is in view, and it's the most useful one              |
+| G8  | Same thing, same behavior | Compare parts that appear on more than one page         | They look and move the same way                                                       |
 
 ## Site: what to check on each page
 

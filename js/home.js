@@ -2,6 +2,7 @@
 
 const BAR_HEIGHT = 66; // Sticky top bar. Matches scroll-padding-top in home.css.
 const DOUBLE_TAP_MS = 500; // A second tap on "Show more" or "Show less" this soon is ignored.
+const SCROLL_UP_PX = 8; // Smaller scrolls don't show or hide the "Back to top" button.
 const TALKS_SHOWN = 2; // Talks visible before "Show more talks". Matches .few in home.css.
 
 // Text of an element without the line breaks and indentation in the HTML file.
@@ -84,7 +85,7 @@ for (const card of document.querySelectorAll('.box')) {
 // "Show more talks"
 {
   const list = document.getElementById('talks');
-  const button = newButton('all');
+  const button = newButton('tog all');
   button.setAttribute('aria-controls', 'talks');
 
   const setExpanded = (isExpanded) => {
@@ -208,8 +209,20 @@ if (!document.hidden && !prefersReducedMotion()) {
 
   const upButton = document.querySelector('.up');
 
+  let lastScrollY = scrollY;
+
+  // Show the button only while scrolling up. Any other time it would just cover the text.
+  const updateUpButton = () => {
+    const pageEnd = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.min(scrollY, pageEnd); // iPhones bounce past the end of the page and back.
+    if (y < innerHeight * 0.8) upButton.classList.remove('on');
+    else if (Math.abs(y - lastScrollY) < SCROLL_UP_PX) return;
+    else upButton.classList.toggle('on', y < lastScrollY);
+    lastScrollY = y;
+  };
+
   const updateCurrent = () => {
-    upButton.classList.toggle('on', scrollY > innerHeight * 0.8);
+    updateUpButton();
 
     let current = null;
     for (const { link, section } of navItems) {
