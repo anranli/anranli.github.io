@@ -287,6 +287,7 @@ if (!document.hidden && !prefersReducedMotion()) {
         return;
       }
       viewer.classList.add('loading');
+      viewerImage.removeAttribute('src'); // The last photo stays until now so it can fade out.
       viewerImage.src = fullSizeUrl;
       viewerImage.alt = photo.alt;
       newTabLink.href = fullSizeUrl;
@@ -307,6 +308,7 @@ if (!document.hidden && !prefersReducedMotion()) {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
       openViewer();
+      newTabLink.focus(); // Safari doesn't move focus into the viewer by itself.
     });
   }
 
@@ -317,7 +319,6 @@ if (!document.hidden && !prefersReducedMotion()) {
   viewer.addEventListener('close', () => {
     // Going back twice would leave the page.
     if (viewer.open || isGoingBack) return;
-    viewerImage.removeAttribute('src');
     // Closed with a button, a click, or Escape: take the photo's step out of the history too.
     if (history.state?.photo) {
       isGoingBack = true;

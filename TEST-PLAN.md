@@ -136,6 +136,7 @@ Look at every page yourself, and record the screen for the checks that move so y
 | G6  | Back to top on a phone    | Scroll down, then up a little                           | The arrow button shows only when you scroll up, and never covers text on the way down |
 | G7  | One main button           | Look at each screen as you scroll                       | At most one solid orange button is in view, and it's the most useful one              |
 | G8  | Same thing, same behavior | Compare parts that appear on more than one page         | They look and move the same way                                                       |
+| G9  | Opening a photo           | Open and close a few on a PC and a phone                | The dark background and photo fade in and out together, with no flash                 |
 
 ## Site: what to check on each page
 
